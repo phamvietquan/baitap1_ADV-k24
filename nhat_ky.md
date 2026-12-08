@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `66efa6a` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm 4 dòng thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A và 4 test cũ đều qua; thử `node -e` với `' Done '`, `null`, `123`, `{ done: 'false' }` và kiểm tra mảng mới đều đúng quy tắc. |
 | 2 | B | `e8c0e0e` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thêm thân hàm `countOverdueByAssignee` trong `src/report.js`, dùng `getFullYear/getMonth/getDate` theo giờ máy của `now`; 2 test phần B, 3 test phần A và 4 test cũ đều qua; thử `node -e` với `00:30` ngày 08/12, `now` không hợp lệ, `done: 'false'`, tên thừa khoảng trắng và kết quả rỗng `{}` đều đúng. |
 | 3 | C | `5b6c67d` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`, giữ nguyên dữ liệu mẫu và `markDone`; 3 test phần C và 9 test trước đều qua; thử `node -e` với chuỗi toàn dấu cách, `null`, dài 60/61 ký tự sau trim, mã `'T99'` và danh sách gốc không đổi đều đúng. |
+| - | D | `a0b0a93` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Tự viết hàm `renderTabs` trong `src/tabs.js`; toàn bộ 14/14 test qua; thử `node -e` với `'ACTIVE'`, `' Done '`, `null`, `123` và dữ liệu có `done: 'false'` đều đúng định dạng. |
 
 ## Yêu cầu đã gửi
 
