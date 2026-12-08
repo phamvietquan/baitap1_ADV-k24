@@ -2,8 +2,8 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: phamvietquan
-- Lớp: (điền lớp của bạn)
+- Họ tên: Phạm Viết Quân
+- Lớp: CNTT1
 - Bản Claude Code (`claude --version`): 2.1.138 (Claude Code)
 - Chế độ đã dùng: Hỏi trước (Manual)
 - Ngày làm: 2026-12-08
