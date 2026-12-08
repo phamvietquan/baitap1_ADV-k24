@@ -2,8 +2,8 @@
 
 Mức AI: AI-0 (tự làm, không hỏi AI).
 
-- Họ tên: phamvietquan
-- Lớp: (điền lớp của bạn)
+- Họ tên: Phạm Viết Quân
+- Lớp: CNTT1
 - Test trước khi sửa (`node ../chay_test.js`): `# tests 28`, `# pass 21`, `# fail 7`
 - Test sau khi sửa: `# tests 28`, `# pass 28`, `# fail 0`
 
