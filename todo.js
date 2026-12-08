@@ -37,15 +37,37 @@ function parseId(raw) {
   return Number.isSafeInteger(n) && n >= 1 ? n : null;
 }
 
+function isValidDue(str) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+  const [y, m, d] = str.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 const [, , cmd, ...rest] = process.argv;
 
 if (cmd === 'add') {
-  const title = rest.join(' ').trim();
+  const titleParts = [];
+  let due = null;
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i] === '--due') {
+      if (i + 1 >= rest.length) fail('Lỗi: Thiếu ngày hạn sau --due.');
+      const val = rest[i + 1].trim();
+      if (!isValidDue(val)) fail('Lỗi: Ngày hạn không hợp lệ (dùng YYYY-MM-DD).');
+      due = val;
+      i += 1;
+    } else {
+      titleParts.push(rest[i]);
+    }
+  }
+  const title = titleParts.join(' ').trim();
   if (!title) fail('Lỗi: Tên việc không được rỗng.');
   const data = loadData();
   const id = data.nextId;
   data.nextId += 1;
-  data.items.push({ id, title, done: false });
+  const item = { id, title, done: false };
+  if (due) item.due = due;
+  data.items.push(item);
   saveData(data);
   console.log(`Đã thêm #${id}: ${title}`);
 } else if (cmd === 'list') {
@@ -56,7 +78,8 @@ if (cmd === 'add') {
     const sorted = [...data.items].sort((a, b) => a.id - b.id);
     for (const item of sorted) {
       const mark = item.done ? 'x' : ' ';
-      console.log(`#${item.id} [${mark}] ${item.title}`);
+      const dueSuffix = item.due ? ` (hạn ${item.due})` : '';
+      console.log(`#${item.id} [${mark}] ${item.title}${dueSuffix}`);
     }
   }
 } else if (cmd === 'done') {

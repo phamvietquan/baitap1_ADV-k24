@@ -17,7 +17,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 |---|---|---|---|
 | 0 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 0`: `# tests 8, # pass 8, # fail 0`; thử tay `node todo.js done 9` thoát mã 1 | Giữ |
 | 1 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 1`: `# tests 12, # pass 12, # fail 0`; `git diff --stat`: `1 file changed, 12 insertions(+), 1 deletion(-)` chỉ thêm nhánh `rename` | Giữ |
-| 2 | ... | ... | ... |
+| 2 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 2`: `# tests 19, # pass 19, # fail 0`; thử tay `node todo.js add "Lỗi ngày" --due 2026-02-30` thoát mã 1; kiểm tra ở cả VN, UTC, New York đều qua | Giữ |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
@@ -28,5 +28,5 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 |---|---|---|---|---|---|
 | 0 | `?? todo.js` | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | `M todo.js` | 12 / 12 | 12 / 12 | 1 | 0 |
-| 2 | ... | ... | ... | ... | ... |
+| 2 | `M todo.js` | 19 / 19 | 19 / 19 | 1 | 0 |
 | 3 | ... | ... | ... | ... | ... |
